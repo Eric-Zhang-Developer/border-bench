@@ -2,9 +2,11 @@
 1000-point limit, side by side, each beside the best score that many points can reach.
 
   PYTHONPATH=. uv run python sheets/pilot/points_1000.py TARGET_ID      -> sheets/pilot/points-1000-TARGET_ID.png
+  PYTHONPATH=. uv run python sheets/pilot/points_1000.py TARGET_ID 2500 pilot-c-2500-3dp 3
+                                                    (limit, prompt id, decimal places of the experiment's prompt)
 
 "Best possible" is measured, not known: the true border itself is thinned to that many points (its largest pieces,
-2 decimal places, as the prompt asks) and scored. A cleverer thinning could score a little higher, so it reads
+rounded as that prompt asks) and scored. A cleverer thinning could score a little higher, so it reads
 "at least". The tiles are drawn by pipeline/sheet.py and scored by pipeline/score.py.
 """
 
@@ -19,15 +21,15 @@ from pipeline.score import ROOT, load_runs, load_target, overlap, projection, sc
 from pipeline.sheet import INK, INVENTED, MISSED, MUTED, PAPER, RIGHT, font
 
 MODEL = "claude-fable-5-2"
-ARMS = ((400, "runs/p1", "p1", "the benchmark's limit"), (1000, "runs/pilot", "pilot-c-1000", "experiment"))
+FROZEN = (400, "runs/p1", "p1", "the benchmark's limit", 2)   # limit, runs folder, prompt id, note, decimal places
 WIDTH, HEIGHT, SIDE, TOP = 1600, 900, 480, 204
 PIECES = (1, 2, 3, 5, 8, 12, 20, 30, 50, 80)   # how many of the largest pieces to keep; the best one wins
 
 
-def thinned(parts, limit: int) -> list:
+def thinned(parts, limit: int, decimals: int = 2) -> list:
     """These pieces of the true border, thinned just enough to hold at most `limit` points in total."""
     def rings(tolerance):
-        return [[[round(x, 2), round(y, 2)] for x, y in g.exterior.coords]
+        return [[[round(x, decimals), round(y, decimals)] for x, y in g.exterior.coords]
                 for part in parts for g in getattr(part.simplify(tolerance), "geoms", [part.simplify(tolerance)])]
     low, high = 0.0, 5.0
     for _ in range(40):
@@ -36,17 +38,19 @@ def thinned(parts, limit: int) -> list:
     return [[r] for r in rings(high) if len(r) >= 4]
 
 
-def best_possible(truth, limit: int) -> float:
+def best_possible(truth, limit: int, decimals: int = 2) -> float:
     parts = sorted((shapely.Polygon(p[0]) for p in truth), key=lambda g: -g.area)
-    return max(overlap(thinned(parts[:k], limit), truth) for k in PIECES if k <= max(len(parts), 1))
+    return max(overlap(thinned(parts[:k], limit, decimals), truth) for k in {*PIECES, len(parts)} if k <= len(parts))
 
 
-def main(target_id: str) -> None:
+def main(target_id: str, limit: str = "1000", prompt_id: str = "pilot-c-1000", decimals: str = "2") -> None:
     target = load_target(ROOT / "targets" / target_id)
+    arms = (FROZEN, (int(limit), "runs/pilot", prompt_id, "experiment", int(decimals)))
     shown = []
-    for limit, runs, prompt_id, note in ARMS:
+    for limit, runs, prompt_id, note, decimals in arms:
         run = load_runs(ROOT / runs, prompt_id)[(MODEL, target_id)][0]
-        shown.append((limit, note, run, score_sample(run["raw"], target), best_possible(target["truth"], limit)))
+        shown.append((f"{limit} points, {decimals} decimals", note, run, score_sample(run["raw"], target),
+                      best_possible(target["truth"], limit, decimals)))
 
     proj = projection(target["truth"])
     def metres(shape):
@@ -63,7 +67,7 @@ def main(target_id: str) -> None:
     pen = ImageDraw.Draw(page)
     left = (WIDTH - 2 * SIDE - 160) // 2
     pen.text((left, 40), target["name"][0].upper() + target["name"][1:], font=font(40), fill=INK)
-    pen.text((left, 96), f"drawn from memory by {shown[0][2]['model_display_name']}: does a higher point limit help?",
+    pen.text((left, 96), f"drawn from memory by {shown[0][2]['model_display_name']}: does a looser limit help?",
              font=font(28), fill=MUTED)
     x = left
     for colour, label in ((RIGHT, "land the drawing got right"), (MISSED, "land it missed"), (INVENTED, "land it invented")):
@@ -77,7 +81,7 @@ def main(target_id: str) -> None:
     for i, ((limit, note, run, sample, best), drawing) in enumerate(zip(shown, drawn_m)):
         x = left + i * (SIDE + 160)
         page.paste(sheet.tile(truth_m, drawing, centre, half), (x, TOP))
-        pen.text((x, TOP + SIDE + 14), f"At most {limit} points ({note})", font=font(30), fill=INK)
+        pen.text((x, TOP + SIDE + 18), f"At most {limit} ({note})", font=font(22), fill=INK)
         pen.text((x, TOP + SIDE + 52), f"{sample['score']:.1f}%", font=font(64), fill=INK)
         pieces = len(sample["shape"] or [])
         for line, text in enumerate((f"drew {sample['points']} points in {pieces} pieces",
@@ -85,15 +89,15 @@ def main(target_id: str) -> None:
                                      f"{run['duration_ms'] / 1000:.0f} seconds · ${run['cost_usd']:.2f}")):
             pen.text((x + SIDE, TOP + SIDE + 52 + 27 * line), text, font=font(20), fill=MUTED, anchor="ra")
     pen.text((left, HEIGHT - 44), "One try each. Only the 400-point drawing is a benchmark score; the other prompt differs "
-             "in that one number. The thin line is the true border.", font=font(17), fill=MUTED)
+             "only in its limits. The thin line is the true border.", font=font(17), fill=MUTED)
     pen.text((left, HEIGHT - 22), "Best possible: the true border itself, thinned to that many points and scored the "
              "same way. The % is overlap; nothing is repaired.", font=font(17), fill=MUTED)
-    out = ROOT / "sheets/pilot" / f"points-1000-{target_id}.png"
+    out = ROOT / "sheets/pilot" / f"points-{arms[1][0]}-{target_id}.png"
     page.save(out)
     print(f"{out.relative_to(ROOT)}: " + "; ".join(
-        f"limit {limit}: {s['score']}% with {s['points']} points, best possible at least {b:.1f}%, ${r['cost_usd']:.2f}"
+        f"at most {limit}: {s['score']}% with {s['points']} points, best possible at least {b:.1f}%, ${r['cost_usd']:.2f}"
         for limit, _, r, s, b in shown))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])
