@@ -105,6 +105,48 @@ a:hover {
   border-top-style: dotted;
 }
 
+/* ---- the bar every page opens with -------------------------------------------------------------------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-top: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.nav a {
+  margin-bottom: -1px;
+  padding: 1rem 0 0.875rem;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--ink);
+}
+.nav a[aria-current] {
+  border-bottom-color: var(--ink);
+}
+.nav .nav-mark {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
 /* ---- sample banner ------------------------------------------------------------------------------------ */
 .banner {
   position: sticky;
@@ -690,5 +732,388 @@ a:hover {
 }
 .duel-pick select:hover {
   border-color: var(--ink);
+}
+
+/* ---- the lab: one card per experiment, each opening its own page ------------------------------------------ */
+.fine {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.75rem 4rem;
+  padding: 2.75rem 0;
+}
+.lab-head h1 {
+  flex: 7 1 28rem;
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lab-head div {
+  flex: 5 1 21rem;
+  max-width: 34em;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.chip span {
+  margin-left: 0.375rem;
+  opacity: 0.7;
+}
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  padding-top: 0.75rem;
+}
+.cards > li {
+  display: flex;
+}
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover {
+  border-color: var(--ink);
+}
+/* The maps sit in a 2:1 window. The page says which way they fill it (data-fit). */
+.thumbs {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1;
+  border-bottom: 1px solid var(--rule);
+}
+.thumbs > span {
+  position: absolute;
+  inset: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.thumbs .frame {
+  flex: none;
+  border: 0;
+  background: none;
+}
+.thumbs[data-fit="w"] .frame {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.thumbs[data-fit="h"] .frame {
+  height: 100%;
+}
+.thumbs .line {
+  stroke-width: 1px;
+}
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.125rem;
+}
+.card-q {
+  margin: 0.625rem 0 1.125rem;
+  font-size: 1.4375rem;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.card-foot em {
+  font-size: 1.3125rem;
+  line-height: 1.2;
+}
+.card-go {
+  margin-left: 0.625rem;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.card:hover .card-go,
+.card:focus-visible .card-go {
+  opacity: 1;
+}
+.lab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2.5rem;
+  margin-top: 4.5rem;
+  padding: 1.25rem 0 3.5rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---- one lab note ----------------------------------------------------------------------------------------- */
+.note-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-top: 0.375rem;
+}
+.note-crumb > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+}
+.note-crumb a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.note-crumb a:hover {
+  text-decoration: underline;
+}
+.note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 3.5rem;
+  padding: 1.75rem 0 2.75rem;
+}
+.note-no {
+  display: block;
+  margin-top: 0.625rem;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.note-head h1 {
+  flex: 1 1 26rem;
+  min-width: 0;
+  max-width: 17em;
+  font-size: clamp(2rem, 4.3vw, 3.875rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.note-maps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ink);
+}
+.note-maps figure {
+  flex: 1 1 13.75rem;
+  min-width: 0;
+  max-width: 37.5rem;
+}
+.note-maps[data-count="4"] figure {
+  flex-basis: 9.375rem;
+  max-width: 18.75rem;
+}
+.note-maps figcaption {
+  margin-top: 0.75rem;
+}
+.note-score {
+  display: block;
+  margin: 0.375rem 0 0.5rem;
+  font-size: 2.875rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.note-score small {
+  margin-left: 0.04em;
+  font-size: 0.5em;
+  color: var(--muted);
+}
+.note-answer {
+  flex: 1 1 16.25rem;
+  min-width: 0;
+  align-self: flex-end;
+}
+.note-maps[data-count="4"] .note-answer {
+  flex-basis: 100%;
+  max-width: 44rem;
+}
+.note-answer p {
+  margin-top: 0.625rem;
+  font-size: clamp(1.5rem, 2.3vw, 1.9375rem);
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+.note-duel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: var(--ink);
+}
+.note-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 3.5rem;
+  margin-top: 4rem;
+}
+.note-more h2 {
+  margin-bottom: 0.875rem;
+}
+.note-numbers {
+  flex: 3 1 30rem;
+  min-width: 0;
+}
+.note-numbers table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.note-numbers th,
+.note-numbers td {
+  padding: 0.6875rem 1rem 0.6875rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+.note-numbers thead th,
+.note-numbers thead td {
+  border-bottom-color: var(--ink);
+}
+.note-numbers tbody th {
+  color: var(--muted);
+}
+.note-numbers tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.note-side {
+  display: flex;
+  flex: 2 1 21.25rem;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+}
+.note-diff {
+  padding: 0.375rem 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.note-diff li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.note-diff li[data-sign="-"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.note-diff li > :first-child {
+  flex: none;
+  width: 1ch;
+  text-decoration: none;
+}
+.note-print > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.125rem;
+  padding: 0.25rem 0;
+}
+.note-print dt {
+  padding-top: 0.125rem;
+}
+.note-print dd {
+  color: var(--ink);
+}
+.note-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-top: 4.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.note-next a {
+  flex: 1 1 17.5rem;
+  min-width: 0;
+  max-width: 30rem;
+  text-decoration: none;
+}
+.note-next a > :last-child {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.note-next a:hover > :last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+  .cards > li {
+    animation: ink-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(min(var(--i), 8) * 50ms); /* the ninth card on waits no longer than the eighth */
+  }
 }
 } /* components */

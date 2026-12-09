@@ -150,14 +150,18 @@ export const paths = (shape: Placed): string[] =>
       .join(""),
   );
 
-/** A whole strip: the truth, the foil, and every baseline and model of one target, as paths in one frame. */
-export function plate(target: Target): Plate {
-  const c = chart(target.truth, [...target.baselines, ...target.models].map((m) => m.outline));
+/** A true border, its foil and some drawings of it, as paths in one frame. */
+export function plateOf(truth: MultiPolygon, foil: MultiPolygon | null, outlines: (MultiPolygon | null)[]): Plate {
+  const c = chart(truth, outlines);
   return {
     w: c.w,
     h: c.h,
     truth: paths(c.truth),
-    foil: target.foil ? paths(c.place(target.foil)) : null,
+    foil: foil ? paths(c.place(foil)) : null,
     shapes: c.shapes.map((s) => s && { d: paths(s.rings), off: s.off }),
   };
 }
+
+/** A whole strip: the truth, the foil, and every baseline and model of one target. */
+export const plate = (target: Target): Plate =>
+  plateOf(target.truth, target.foil, [...target.baselines, ...target.models].map((m) => m.outline));

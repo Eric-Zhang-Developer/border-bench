@@ -46,7 +46,7 @@ const roman = (n: number) => {
   return out;
 };
 
-const Paths = ({ d }: { d: string[] }) =>
+export const Paths = ({ d }: { d: string[] }) =>
   d.map((p, i) => <path key={i} d={p} fillRule="evenodd" vectorEffect="non-scaling-stroke" />);
 
 /**
@@ -79,7 +79,7 @@ function Drawing({ plate, shape, truth, uid, foil }: { plate: Plate; shape: Shap
 }
 
 /** The frame around a drawing, with arrows where it runs off, or the empty "no drawing" state. */
-function Frame(props: { plate: Plate; shape: Shape | null; truth: string; uid: string; foil?: boolean; className?: string }) {
+export function Frame(props: { plate: Plate; shape: Shape | null; truth: string; uid: string; foil?: boolean; className?: string }) {
   const { plate, shape, className = "" } = props;
   const style = { aspectRatio: `${plate.w} / ${plate.h}` };
   if (!shape)
@@ -100,7 +100,7 @@ function Frame(props: { plate: Plate; shape: Shape | null; truth: string; uid: s
   );
 }
 
-const Legend = ({ foil }: { foil?: boolean }) => (
+export const Legend = ({ foil }: { foil?: boolean }) => (
   <>
     <span><i className="swatch" style={{ "--c": "var(--land)" } as CSSProperties} />land it got right</span>
     <span><i className="swatch" style={{ "--c": "var(--missed)" } as CSSProperties} />land it missed</span>

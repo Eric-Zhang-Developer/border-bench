@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { chart, paths, type Pt, type Ring } from "@/lib/geo";
+import Nav from "../nav";
 
 export type DuelModel = {
   id: string;
@@ -320,7 +320,8 @@ export default function Duel({ targets, sentence }: { targets: DuelTarget[]; sen
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [bare, setBare] = useState(false); // ?frame=1: the stage alone, filling the window, for the recorder
-  const ready = useRef(false);
+  // State, not a ref: the link is written only in a render that already holds the pair read from it.
+  const [ready, setReady] = useState(false);
 
   const target = targets[pick.target];
   const a = target?.models[pick.left], b = target?.models[pick.right];
@@ -338,13 +339,13 @@ export default function Duel({ targets, sentence }: { targets: DuelTarget[]; sen
     };
     setPick({ target: ti < 0 ? home : ti, left: find(q.get("left"), 0), right: find(q.get("right"), Math.max(0, models.length - 1)) });
     setBare(q.get("frame") === "1");
-    ready.current = true;
+    setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // A new pair plays from the top. With reduced motion it opens on the finished frame and waits to be asked.
   useEffect(() => {
-    if (!ready.current || !s) return;
+    if (!ready || !s) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setT(still ? s.duration : 0);
     setPlaying(!still);
@@ -364,7 +365,7 @@ export default function Duel({ targets, sentence }: { targets: DuelTarget[]; sen
         return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
       },
     };
-  }, [s]);
+  }, [ready, s]);
 
   useEffect(() => {
     if (!playing) return;
@@ -415,14 +416,7 @@ export default function Duel({ targets, sentence }: { targets: DuelTarget[]; sen
 
   return (
     <div className="mx-auto w-full max-w-[105rem] flex-1 px-4 pb-12 sm:px-8 lg:px-12">
-      <header className="flex items-baseline justify-between border-b border-ink pt-5 pb-3 sm:pt-7">
-        <p className="label text-ink">
-          <Link href="/" className="no-underline hover:underline">BorderBench</Link> · Head to head
-        </p>
-        <Link className="label hover:text-ink" href="/">
-          <span aria-hidden="true">←</span> All strips
-        </Link>
-      </header>
+      <Nav current="duel" />
 
       <main>
         <h1 className="sr-only">Head to head: two models draw the same country</h1>
