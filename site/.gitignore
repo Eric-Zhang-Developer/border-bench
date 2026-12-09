@@ -6,3 +6,6 @@
 next-env.d.ts
 .vercel
 .env*
+
+# What the recorder writes. One command makes any of it again, so none of it is committed.
+/recordings/
