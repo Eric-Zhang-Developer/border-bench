@@ -1,9 +1,7 @@
 import { plate } from "@/lib/geo";
-import Link from "next/link";
 import { loadResults, loadRuns } from "@/lib/results";
+import Nav, { REPO } from "./nav";
 import Strips, { type StripTarget } from "./strips";
-
-const REPO = "https://github.com/Eric-Zhang-Developer/border-bench";
 
 export default function Home() {
   const { data, sample } = loadResults();
@@ -56,18 +54,8 @@ export default function Home() {
       )}
 
       <div className="mx-auto w-full max-w-[105rem] flex-1 px-4 sm:px-8 lg:px-12">
-        <header className="pt-5 pb-9 sm:pt-7 lg:pb-12">
-          <div className="flex items-baseline justify-between border-b border-ink pb-3">
-            <p className="label text-ink">BorderBench</p>
-            <p className="label flex gap-5">
-              <Link className="hover:text-ink" href="/duel">
-                Head to head <span aria-hidden="true">→</span>
-              </Link>
-              <a className="hover:text-ink" href={REPO}>
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          </div>
+        <Nav current="drawings" />
+        <header className="pb-9 lg:pb-12">
           <div className="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
             <h1 className="text-balance text-[clamp(2.5rem,5.4vw,5.25rem)] leading-[0.95] tracking-[-0.025em]">
               We asked each model to draw this <em>from memory.</em>
