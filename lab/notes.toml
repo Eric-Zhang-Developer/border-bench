@@ -1,0 +1,116 @@
+# The lab's notes, oldest first. One [[note]] per experiment.
+#
+# Numbers in the text are never typed by hand. Anything in {braces} is filled in by lab/build.py from the saved
+# answers and the scorer:   {p[0][score]} {p[1][points]} {p[0][name]}  one panel's values (panels count from 0)
+#                           {f[...]}                                    what `measure` worked out for this note
+#                           {target}                                    the words the models were sent
+# A panel is one map: a saved answer (`run`, a path; "median" picks the try the main page shows) or the true border
+# thinned to a point limit (`ceiling`). `limit` and `decimals` say what that panel's prompt allowed.
+# `duel = true` links the note's first two maps to the head to head; both must be "median" runs.
+# After editing: uv run python -m lab.build        (writes lab/lab.json, the one file the site reads for the lab)
+
+[[note]]
+no = "001"
+date = "2026-11-10"
+tags = ["limits"]
+target = "indonesia"
+question = "Does a 1,000-point limit help the newest model draw Indonesia?"
+verdict = "Barely"
+lead = "Barely."
+answer = "It gained {f[gain]} points and used {p[1][points]} of its 1,000."
+measure = "limits"
+panels = [
+  { label = "At most 400 points", run = "runs/p1/p1/claude-fable-5-2/indonesia/1.json", limit = 400, decimals = 2 },
+  { label = "At most 1,000 points", run = "runs/pilot/pilot-c-1000/claude-fable-5-2/indonesia/1.json", limit = 1000, decimals = 2 },
+]
+small_print = [
+  ["Model", "{p[0][name]}"],
+  ["Sent", "“{target}”"],
+  ["Changed", "at most 400 → 1,000 points"],
+  ["Tries", "one each, so a {f[gain]}-point gain is inside the noise"],
+]
+
+[[note]]
+no = "002"
+date = "2026-11-10"
+tags = ["history"]
+target = "poland-1938"
+question = "Asked for Poland in 1938, who drew today’s Poland?"
+verdict = "{f[count]} of {f[models]}"
+answer = "models drew the country they know instead of the one they were asked for. {f[below_circle]} of {f[models]} scored below a plain circle, which gets {f[circle]}%."
+measure = "wrong_year"
+duel = true
+panels = [
+  { label = "{name} · drew today’s Poland", run = "runs/p1/p1/claude-haiku-5-5/poland-1938/median", fine = "{points} points · dotted line: Poland today" },
+  { label = "{name} · drew 1938", run = "runs/p1/p1/claude-fable-5-2/poland-1938/median" },
+]
+small_print = [
+  ["Sent", "“{target}”"],
+  ["Drew today’s Poland", "{f[names]}"],
+  ["How we tell", "the drawing overlaps today’s Poland more than it overlaps 1938’s"],
+  ["Tries", "the middle of three (one for the Fable models)"],
+]
+
+[[note]]
+no = "003"
+date = "2026-11-10"
+tags = ["tries"]
+target = "prussia-1815"
+question = "Same model, same prompt, minutes apart. How different are two tries?"
+verdict = "{f[gap_a]} points"
+answer = "apart for the older model, {f[gap_b]} for the newer one. Older models swing wildly between tries. The newest barely move."
+measure = "swing"
+panels = [
+  { label = "{name} · try 2", run = "runs/p1/p1/claude-sonnet-4-6/prussia-1815/2.json", fine = "{points} points · {pieces}" },
+  { label = "{name} · try 3", run = "runs/p1/p1/claude-sonnet-4-6/prussia-1815/3.json", fine = "{points} points · {pieces}" },
+  { label = "{name} · try 2", run = "runs/p1/p1/claude-opus-5-5/prussia-1815/2.json", fine = "{points} points · {pieces}" },
+  { label = "{name} · try 3", run = "runs/p1/p1/claude-opus-5-5/prussia-1815/3.json", fine = "{points} points · {pieces}" },
+]
+small_print = [
+  ["Sent", "“{target}”"],
+  ["Typical swing", "{p[0][name]}: {f[median_a]} points · {p[2][name]}: {f[median_b]}"],
+  ["Worst swing", "{p[0][name]}: {f[worst_a]} points · {p[2][name]}: {f[worst_b]}"],
+  ["Measured on", "three tries on each of the six countries"],
+  ["So", "every model gets three tries and the main page shows the middle one"],
+]
+
+[[note]]
+no = "004"
+date = "2026-12-08"
+tags = ["limits"]
+target = "indonesia"
+question = "How good can a 400-point drawing of Indonesia be?"
+verdict = "{p[0][score]}%"
+answer = "at best. The newest model is {f[gap]} point under the most the format allows. The missing {f[missing]}% is the point limit, not the model."
+measure = "ceiling"
+panels = [
+  { label = "The true border, thinned to 400 points", ceiling = 400, decimals = 2, fine = "{points} points · its {pieces:d} largest islands · no model" },
+  { label = "{name} · at most 400 points", run = "runs/p1/p1/claude-fable-5-2/indonesia/1.json", limit = 400, decimals = 2 },
+]
+small_print = [
+  ["Sent", "“{target}”"],
+  ["Method", "the true border itself, thinned to fit the limit, scored like any drawing"],
+  ["At 1,000 points", "the same method reaches {f[at_1000]}%"],
+  ["Reads as", "“at least”: a cleverer thinning could score a little higher"],
+]
+
+[[note]]
+no = "005"
+date = "2026-12-09"
+tags = ["limits"]
+target = "croatia"
+question = "Do 2,500 points and a third decimal place help the newest model draw Croatia?"
+verdict = "Barely"
+lead = "Barely."
+answer = "Handed 2,500 points, it stopped at {p[1][points]}. The mainland is nearly perfect both times. The islands are where it loses."
+measure = "limits"
+panels = [
+  { label = "At most 400 points · 2 decimals", run = "runs/p1/p1/claude-fable-5-2/croatia/1.json", limit = 400, decimals = 2 },
+  { label = "At most 2,500 points · 3 decimals", run = "runs/pilot/pilot-c-2500-3dp/claude-fable-5-2/croatia/1.json", limit = 2500, decimals = 3 },
+]
+small_print = [
+  ["Model", "{p[0][name]}"],
+  ["Sent", "“{target}”"],
+  ["Changed", "at most 400 → 2,500 points; 2 → 3 decimal places"],
+  ["Tries", "one each, so a {f[gain]}-point gain is inside the noise"],
+]
