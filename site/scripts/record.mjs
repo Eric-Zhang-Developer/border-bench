@@ -3,16 +3,21 @@
 //   npm --prefix site run build                                   (the recorder films the built site, not the dev server)
 //   npm --prefix site run record                                  (Indonesia, oldest model against newest)
 //   npm --prefix site run record -- --target chile --still        (only the last frame, as a PNG)
-//   npm --prefix site run record -- --target poland-1938 --left claude-haiku-5-5 --right claude-fable-5-2 --out clips/poland
+//   npm --prefix site run record -- --target poland-1938 --left claude-haiku-5-5 --right claude-fable-5-2 --out recordings/poland-haiku
+//   npm --prefix site run record -- --target chile --still --out clips/chile   (a still a pull request will embed)
 //
-// It serves site/out/ on a local port, opens /duel in the Chrome already on this machine (headless, dark, 1920 by
-// 1080), and puts the page's clock at each sixtieth of a second in turn, taking a picture every time. The pictures
-// go straight to ffmpeg. Nothing is filmed in real time, so the same pair always gives the same frames.
+// It serves site/out/ on a local port, opens /duel in the Chrome already on this machine (headless, dark, laid out
+// at 1920 by 1080 and drawn at twice that, so the file is 3840 by 2160), and puts the page's clock at each sixtieth
+// of a second in turn, taking a picture every time. The pictures go straight to ffmpeg. Nothing is filmed in real
+// time, so the same pair always gives the same frames.
 // No dependency: Chrome is driven over its DevTools protocol with Node's own WebSocket.
 //
+// Everything lands in site/recordings/, which git ignores: a video is megabytes that one command makes again, so
+// none is committed. site/clips/ is for the few stills that are.
+//
 // Options: --target, --left, --right (ids from the results file; defaults are the page's own), --out (path without
-// an extension, default clips/<target>), --still (last frame only), --at <ms> (a still at that moment instead).
-// CHROME and FFMPEG name other binaries.
+// an extension, from site/; default recordings/<target>), --still (last frame only), --at <ms> (a still at that
+// moment instead). CHROME and FFMPEG name other binaries.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -21,6 +26,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 const FPS = 60, WIDTH = 1920, HEIGHT = 1080;
+const SCALE = 2; // picture pixels per page pixel: thin outlines and the small coordinates are soft at 1
 const site = path.resolve(import.meta.dirname, "..");
 const { values: opt } = parseArgs({
   options: {
@@ -28,7 +34,7 @@ const { values: opt } = parseArgs({
     out: { type: "string" }, still: { type: "boolean" }, at: { type: "string" },
   },
 });
-const out = path.resolve(site, opt.out ?? `clips/${opt.target ?? "indonesia"}`);
+const out = path.resolve(site, opt.out ?? `recordings/${opt.target ?? "indonesia"}`);
 const say = (line) => process.stdout.write(line + "\n");
 
 if (!fs.existsSync(path.join(site, "out", "duel.html"))) {
@@ -91,7 +97,7 @@ let ffmpeg;
 try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   session = (await send("Target.attachToTarget", { targetId, flatten: true })).sessionId;
-  await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: HEIGHT, deviceScaleFactor: SCALE, mobile: false });
   // Headless Chrome is light by default; the clip is dark. Reduced motion would open on the last frame.
   await send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-color-scheme", value: "dark" }, { name: "prefers-reduced-motion", value: "no-preference" }],
@@ -124,7 +130,7 @@ try {
   } else {
     ffmpeg = spawn(process.env.FFMPEG ?? "ffmpeg", [
       "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-",
-      // H.264, 4:2:0, tagged BT.709: what QuickTime and X both expect of a 1080p file.
+      // H.264, 4:2:0, tagged BT.709: what QuickTime and X both expect.
       "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
       "-pix_fmt", "yuv420p", "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
       "-color_range", "tv", "-r", String(FPS), "-movflags", "+faststart", out + ".mp4",
