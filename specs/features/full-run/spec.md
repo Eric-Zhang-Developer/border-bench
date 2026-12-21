@@ -32,6 +32,11 @@ Haiku 5.5, Sonnet 5.5, and probably Sonnet 4.5. Then I can see a shape of what's
      the branch `full-run-opus-5`; its other 17 calls, the done note and the last 18 run files wait for the
      maintainer's answer (three samples, or one like the Fable models).
 
+5. **Claude Opus 5.6**, released 2026-12-21, after stage 2. Maintainer, 2026-12-21: "Claude Opus 5.6 came out. I want
+   you to benchmark that. On all our benchmarks", then "this as a new PR btw and do the calls in parallel". Three
+   samples on each of the six targets, 18 calls, the six targets asked at the same time. The two-at-a-time rule
+   under Requirements is for models that think for minutes; this one answers in about 40 seconds.
+
 ## Requirements
 - Sonnet 4.5 runs first, in stage 1.
 - The three preview models span the lineup: the oldest model served, the cheapest current one, and the same tier as
