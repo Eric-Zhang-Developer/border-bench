@@ -1,7 +1,7 @@
 ---
 name: Every Claude model draws all six targets with the frozen prompt
 depends_on: [prompt-pilot]
-owns: [runs/p1/, results/, sheets/p1/]
+owns: [runs/p1/, results/, sheets/p1/, pipeline/run.py]
 assignee: "eric-1"
 ---
 

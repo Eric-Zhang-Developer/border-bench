@@ -32,7 +32,7 @@ CAP_USD = 60.0
 MAX_ATTEMPTS = 6  # one try and up to five retries, for transport errors and rate limits only
 SILENCE_S = 3600.0  # how long a stream may send nothing before the call is given up. The SDK's default, 600, cut off
 #                     four Claude Fable 5.2 calls at exactly ten minutes on 2026-11-10 while the model was thinking.
-PRICE_TABLE_DATE = "2026-11-09"  # the day PRICES below was read from the pricing page; saved in every run file
+PRICE_TABLE_DATE = "2026-12-21"  # the day PRICES below was read from the pricing page; saved in every run file
 
 # Dollars per million tokens (input, output). Source: https://platform.claude.com/docs/en/about-claude/pricing
 # read on PRICE_TABLE_DATE. Keys are model ids without a date suffix.
@@ -41,6 +41,7 @@ PRICES = {
     "claude-fable-5-2": (8.0, 40.0),
     "claude-fable-5-1": (10.0, 50.0),
     "claude-fable-5": (10.0, 50.0),
+    "claude-opus-5-6": (4.0, 20.0),
     "claude-opus-5-5": (4.0, 20.0),
     "claude-opus-5": (5.0, 25.0),
     "claude-opus-4-8": (5.0, 25.0),
