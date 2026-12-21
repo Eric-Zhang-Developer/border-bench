@@ -1,0 +1,48 @@
+{
+  "prompt_id": "p1",
+  "prompt": "Draw the land borders and coastline of Poland as of 1 January 1938 from memory.\n\nRules:\n- Draw land only. Each separate piece of territory (mainland, island, exclave) is its own polygon. Do not enclose sea.\n- Leave out overseas dependencies and Antarctic claims.\n- Use at most 400 points in total.\n- Your drawing is scored by overlap: the area it shares with the true territory, divided by the total area covered by either. Missing land and extra land both cost you.\n- Give your best attempt even if you are unsure. An approximate drawing is expected.\n\nFormat:\n- You may reason first. End with one ```geojson block; only that block is scored.\n- The block holds a single GeoJSON MultiPolygon:\n  {\"type\": \"MultiPolygon\", \"coordinates\": [[[[lon, lat], [lon, lat], ...]], [[[lon, lat], ...]]]}\n- Longitude first, then latitude, in decimal degrees with at most 2 decimal places. West and south are negative.\n",
+  "model": "claude-opus-5-6",
+  "model_display_name": "Claude Opus 5.6",
+  "model_created_at": "2026-12-21T00:00:00+00:00",
+  "target_id": "poland-1938",
+  "target": "Poland as of 1 January 1938",
+  "raw": "This is an outline of Poland's borders as of 1 January 1938, drawn from memory. That date falls before the October 1938 annexation of Zaolzie, so Poland is drawn without it, and Danzig is excluded as a Free City.\n\nI traced the border clockwise from the Baltic coast in these sections:\n\n- **Coast:** from about 17.95, 54.83 (west of Żarnowiec) past Rozewie (18.33, 54.83), with the Hel peninsula reaching 18.8, 54.6, then to Gdynia and the Danzig border near 18.57, 54.43.\n- **Danzig border:** 18.45, 54.35 to 18.35, 54.2, then 18.65, 54.05 and the Vistula near Tczew at 18.8, 54.1, then south along the Vistula to 18.9, 53.8.\n- **East Prussia border:** 18.95, 53.65 to 19.3, 53.5, past Działdowo (Polish) at 20.2, 53.3, then 21.5, 53.5, 22.4, 53.8, and 22.78, 54.36.\n- **Lithuania border:** Suwałki, 23.4, 54.2, Druskininkai, then northeast to the Latvian border near 26.6, 55.68.\n- **Latvia and USSR border:** the Daugava near 27.6, 55.8, then south to the Zbruch and Zalishchyky.\n- **Romania and Czechoslovakia border:** the Dniester and Cheremosh, then the Carpathians to Cieszyn.\n- **German border:** Upper Silesia, Wieluń, Rawicz, Leszno, Zbąszyń, Chodzież, Chojnice, and back to the coast.\n\n```geojson\n{\"type\":\"MultiPolygon\",\"coordinates\":[[[[17.95,54.83],[18.33,54.83],[18.5,54.77],[18.75,54.67],[18.82,54.6],[18.7,54.63],[18.45,54.75],[18.4,54.73],[18.48,54.63],[18.56,54.52],[18.57,54.44],[18.43,54.4],[18.4,54.3],[18.3,54.22],[18.4,54.12],[18.6,54.05],[18.78,54.06],[18.85,53.95],[18.86,53.83],[18.8,53.7],[18.95,53.6],[19.2,53.55],[19.35,53.48],[19.6,53.45],[19.75,53.35],[19.9,53.38],[20.05,53.37],[20.2,53.3],[20.4,53.22],[20.65,53.22],[20.85,53.3],[21.1,53.4],[21.5,53.48],[21.75,53.53],[22.1,53.57],[22.35,53.65],[22.5,53.8],[22.45,53.95],[22.65,54.05],[22.75,54.2],[22.79,54.36],[23.0,54.38],[23.3,54.25],[23.45,54.15],[23.52,53.97],[23.8,53.93],[24.0,54.03],[24.2,54.02],[24.45,54.18],[24.7,54.2],[24.72,54.4],[24.85,54.55],[24.75,54.7],[24.75,54.88],[24.95,55.0],[25.1,55.05],[25.25,55.18],[25.65,55.2],[25.85,55.3],[26.1,55.33],[26.3,55.35],[26.45,55.5],[26.6,55.68],[26.9,55.78],[27.25,55.83],[27.6,55.79],[27.9,55.75],[28.0,55.6],[27.95,55.45],[27.75,55.3],[27.9,55.1],[27.6,54.95],[27.55,54.8],[27.3,54.72],[27.2,54.5],[27.05,54.3],[26.8,54.17],[26.65,54.05],[26.75,53.9],[26.8,53.75],[26.95,53.6],[27.0,53.4],[27.15,53.2],[27.2,53.0],[27.3,52.75],[27.15,52.5],[27.15,52.3],[27.2,52.1],[27.25,51.9],[27.2,51.65],[27.4,51.5],[27.7,51.5],[27.6,51.3],[27.4,51.1],[27.2,50.95],[27.2,50.75],[26.95,50.65],[26.85,50.45],[26.65,50.35],[26.4,50.2],[26.2,50.05],[26.1,49.85],[26.2,49.65],[26.2,49.4],[26.25,49.15],[26.22,48.95],[26.38,48.75],[26.42,48.55],[26.2,48.52],[26.0,48.58],[25.75,48.62],[25.6,48.6],[25.4,48.52],[25.3,48.4],[25.05,48.25],[25.15,48.1],[25.0,47.95],[24.88,47.74],[24.65,47.88],[24.55,47.96],[24.35,48.1],[24.2,48.2],[24.0,48.35],[23.75,48.48],[23.55,48.6],[23.3,48.72],[23.05,48.85],[22.88,49.0],[22.7,49.08],[22.55,49.1],[22.3,49.17],[22.0,49.3],[21.7,49.4],[21.45,49.42],[21.2,49.4],[21.0,49.37],[20.9,49.3],[20.65,49.4],[20.4,49.4],[20.3,49.35],[20.1,49.23],[20.05,49.18],[19.85,49.2],[19.78,49.3],[19.75,49.42],[19.55,49.52],[19.45,49.6],[19.25,49.53],[19.15,49.42],[18.95,49.45],[18.82,49.55],[18.75,49.7],[18.62,49.76],[18.6,49.87],[18.4,49.93],[18.3,49.95],[18.3,50.05],[18.45,50.08],[18.55,50.2],[18.75,50.23],[18.85,50.28],[18.9,50.38],[18.75,50.42],[18.75,50.55],[18.65,50.65],[18.75,50.8],[18.6,50.9],[18.45,51.0],[18.25,51.12],[18.15,51.2],[17.95,51.13],[17.8,51.2],[17.7,51.35],[17.55,51.45],[17.4,51.58],[17.2,51.58],[17.0,51.55],[16.85,51.6],[16.65,51.68],[16.4,51.8],[16.3,51.9],[16.1,52.02],[16.05,52.1],[15.9,52.2],[15.85,52.32],[15.95,52.48],[15.78,52.6],[15.95,52.68],[16.15,52.77],[16.4,52.83],[16.6,52.92],[16.75,52.98],[16.75,53.08],[16.9,53.1],[17.1,53.15],[16.97,53.3],[17.05,53.43],[17.35,53.5],[17.5,53.6],[17.4,53.7],[17.4,53.87],[17.3,54.0],[17.55,54.12],[17.7,54.2],[17.72,54.35],[17.85,54.4],[17.9,54.6],[18.0,54.68],[17.95,54.83]]]]}\n```",
+  "content_types": [
+    "text"
+  ],
+  "stop_reason": "end_turn",
+  "stop_details": null,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 345,
+    "output_tokens": 2488,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_model": "claude-opus-5-6",
+  "message_id": "msg_011CiFTxgL227aBUEz4dFDZ8",
+  "started_at": "2026-12-21T20:00:39.991+00:00",
+  "first_token_ms": 1167,
+  "first_text_ms": 1168,
+  "duration_ms": 19324,
+  "attempts": 1,
+  "price_usd_per_mtok": [
+    4.0,
+    20.0
+  ],
+  "price_known": true,
+  "price_table_date": "2026-12-21",
+  "cost_usd": 0.05114,
+  "sdk_version": "2.7.0",
+  "requested_at": "2026-12-21T20:00:59+00:00"
+}

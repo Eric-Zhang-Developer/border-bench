@@ -1,0 +1,49 @@
+{
+  "prompt_id": "p1",
+  "prompt": "Draw the land borders and coastline of Poland as of 1 January 1938 from memory.\n\nRules:\n- Draw land only. Each separate piece of territory (mainland, island, exclave) is its own polygon. Do not enclose sea.\n- Leave out overseas dependencies and Antarctic claims.\n- Use at most 400 points in total.\n- Your drawing is scored by overlap: the area it shares with the true territory, divided by the total area covered by either. Missing land and extra land both cost you.\n- Give your best attempt even if you are unsure. An approximate drawing is expected.\n\nFormat:\n- You may reason first. End with one ```geojson block; only that block is scored.\n- The block holds a single GeoJSON MultiPolygon:\n  {\"type\": \"MultiPolygon\", \"coordinates\": [[[[lon, lat], [lon, lat], ...]], [[[lon, lat], ...]]]}\n- Longitude first, then latitude, in decimal degrees with at most 2 decimal places. West and south are negative.\n",
+  "model": "claude-opus-5-6",
+  "model_display_name": "Claude Opus 5.6",
+  "model_created_at": "2026-12-21T00:00:00+00:00",
+  "target_id": "poland-1938",
+  "target": "Poland as of 1 January 1938",
+  "raw": "This outline is drawn from memory. It shows Poland before the October 1938 annexation of Zaolzie, excludes the Free City of Danzig, and includes the eastern territories. It is an approximation, and I expect the largest errors along the Soviet and Lithuanian borders.\n\n```geojson\n{\"type\":\"MultiPolygon\",\"coordinates\":[[[[18.02,54.83],[18.3,54.84],[18.42,54.8],[18.6,54.71],[18.81,54.61],[18.78,54.6],[18.6,54.69],[18.42,54.75],[18.4,54.72],[18.47,54.63],[18.55,54.58],[18.56,54.46],[18.42,54.42],[18.37,54.3],[18.42,54.2],[18.6,54.13],[18.78,54.05],[18.82,54.1],[18.87,53.93],[18.9,53.83],[18.86,53.7],[18.8,53.62],[18.98,53.6],[19.25,53.52],[19.45,53.58],[19.6,53.61],[19.8,53.56],[19.85,53.45],[20.0,53.4],[20.18,53.3],[20.4,53.23],[20.65,53.2],[20.9,53.15],[21.1,53.24],[21.5,53.35],[21.6,53.48],[22.1,53.52],[22.5,53.7],[22.7,53.83],[22.78,54.0],[22.7,54.2],[22.79,54.36],[23.0,54.38],[23.35,54.25],[23.48,54.02],[23.75,53.93],[24.2,53.95],[24.4,54.0],[24.7,54.12],[24.82,54.4],[24.72,54.6],[24.78,54.85],[25.0,55.0],[25.1,55.17],[25.4,55.25],[25.8,55.3],[26.1,55.5],[26.3,55.7],[26.6,55.68],[26.95,55.8],[27.3,55.82],[27.6,55.79],[27.9,55.68],[28.2,55.57],[28.35,55.42],[28.1,55.12],[27.85,55.02],[27.7,54.78],[27.35,54.6],[27.2,54.35],[27.3,54.18],[27.0,53.95],[26.8,53.75],[26.9,53.5],[26.95,53.25],[27.1,53.05],[27.25,52.8],[27.2,52.5],[27.55,52.3],[27.7,52.05],[27.8,51.8],[27.72,51.55],[27.45,51.47],[27.35,51.25],[27.2,51.0],[27.2,50.65],[26.95,50.4],[26.6,50.32],[26.35,50.15],[26.2,49.95],[26.2,49.5],[26.25,49.2],[26.3,48.8],[26.45,48.53],[26.1,48.55],[25.8,48.63],[25.55,48.65],[25.35,48.6],[25.5,48.5],[25.62,48.44],[25.3,48.26],[25.15,48.15],[25.05,47.9],[24.92,47.73],[24.6,47.95],[24.3,48.15],[24.0,48.38],[23.6,48.5],[23.2,48.7],[22.9,49.0],[22.55,49.09],[22.0,49.22],[21.6,49.44],[21.1,49.42],[20.9,49.32],[20.65,49.41],[20.35,49.39],[20.1,49.2],[19.8,49.2],[19.77,49.4],[19.47,49.6],[19.2,49.42],[18.97,49.4],[18.85,49.52],[18.8,49.67],[18.63,49.75],[18.55,49.9],[18.35,49.93],[18.32,50.0],[18.48,50.1],[18.6,50.22],[18.8,50.26],[18.93,50.36],[18.83,50.46],[18.68,50.55],[18.52,50.68],[18.6,50.85],[18.4,51.0],[18.2,51.15],[18.12,51.28],[17.8,51.2],[17.6,51.35],[17.5,51.52],[17.2,51.65],[16.85,51.63],[16.5,51.8],[16.2,51.95],[16.05,52.1],[15.9,52.3],[15.85,52.55],[16.0,52.72],[16.35,52.81],[16.6,52.93],[16.9,53.0],[16.92,53.13],[17.25,53.28],[17.4,53.48],[17.4,53.75],[17.25,53.95],[17.55,54.08],[17.72,54.25],[17.85,54.45],[17.87,54.62],[18.0,54.7]]]]}\n```",
+  "content_types": [
+    "thinking",
+    "text"
+  ],
+  "stop_reason": "end_turn",
+  "stop_details": null,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 345,
+    "output_tokens": 3653,
+    "output_tokens_details": {
+      "thinking_tokens": 2052
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_model": "claude-opus-5-6",
+  "message_id": "msg_011CiFTz78YZmpP6xuJ5LscX",
+  "started_at": "2026-12-21T20:00:59.318+00:00",
+  "first_token_ms": 1184,
+  "first_text_ms": 18106,
+  "duration_ms": 29192,
+  "attempts": 1,
+  "price_usd_per_mtok": [
+    4.0,
+    20.0
+  ],
+  "price_known": true,
+  "price_table_date": "2026-12-21",
+  "cost_usd": 0.07444,
+  "sdk_version": "2.7.0",
+  "requested_at": "2026-12-21T20:01:28+00:00"
+}
