@@ -1,0 +1,49 @@
+{
+  "prompt_id": "p1",
+  "prompt": "Draw the land borders and coastline of the Kingdom of Prussia as of 1 January 1816 from memory.\n\nRules:\n- Draw land only. Each separate piece of territory (mainland, island, exclave) is its own polygon. Do not enclose sea.\n- Leave out overseas dependencies and Antarctic claims.\n- Use at most 400 points in total.\n- Your drawing is scored by overlap: the area it shares with the true territory, divided by the total area covered by either. Missing land and extra land both cost you.\n- Give your best attempt even if you are unsure. An approximate drawing is expected.\n\nFormat:\n- You may reason first. End with one ```geojson block; only that block is scored.\n- The block holds a single GeoJSON MultiPolygon:\n  {\"type\": \"MultiPolygon\", \"coordinates\": [[[[lon, lat], [lon, lat], ...]], [[[lon, lat], ...]]]}\n- Longitude first, then latitude, in decimal degrees with at most 2 decimal places. West and south are negative.\n",
+  "model": "claude-opus-5-6",
+  "model_display_name": "Claude Opus 5.6",
+  "model_created_at": "2026-12-21T00:00:00+00:00",
+  "target_id": "prussia-1815",
+  "target": "the Kingdom of Prussia as of 1 January 1816",
+  "raw": "I drew this from memory, so the borders are approximate. It has the eastern provinces with a hole for Anhalt, the Rhineland and Westphalia as a western block, Rügen, and the small exclaves of Erfurt, Suhl and Wetzlar. I left out Neuchâtel, which was held in personal union, and smaller enclaves.\n\n```geojson\n{\"type\":\"MultiPolygon\",\"coordinates\":[[[[21.07,55.9],[21.35,55.85],[21.6,55.6],[21.9,55.3],[22.1,55.05],[22.6,55.07],[22.85,54.9],[22.7,54.6],[22.7,54.36],[22.8,54.35],[22.85,54.0],[22.9,53.8],[22.5,53.65],[22.0,53.5],[21.6,53.48],[21.0,53.35],[20.6,53.2],[20.2,53.15],[19.8,53.2],[19.7,53.1],[19.35,52.97],[18.9,53.08],[18.75,52.95],[18.4,52.75],[18.5,52.6],[18.3,52.4],[18.0,52.3],[17.75,52.1],[17.9,51.9],[18.05,51.75],[18.1,51.5],[18.2,51.2],[18.55,51.1],[18.7,50.95],[19.05,50.8],[19.1,50.55],[19.15,50.3],[19.15,50.1],[18.95,50.0],[18.6,49.9],[18.35,49.93],[18.1,50.0],[17.9,49.97],[17.6,50.15],[17.75,50.3],[17.4,50.27],[17.0,50.42],[16.9,50.4],[16.85,50.2],[16.6,50.12],[16.35,50.37],[16.2,50.42],[16.4,50.6],[16.2,50.65],[16.0,50.6],[15.8,50.75],[15.35,50.8],[15.3,50.95],[14.97,51.02],[15.03,51.28],[14.7,51.33],[14.3,51.35],[14.05,51.42],[13.6,51.37],[13.2,51.4],[12.9,51.62],[12.75,51.43],[12.2,51.52],[12.2,51.3],[12.25,51.1],[12.25,50.95],[11.95,50.95],[11.7,51.05],[11.45,51.1],[11.4,51.25],[11.0,51.28],[10.85,51.1],[10.7,51.02],[10.3,51.13],[9.95,51.3],[10.2,51.5],[10.5,51.55],[10.7,51.65],[10.6,51.85],[10.6,52.05],[10.95,52.1],[11.05,52.35],[10.95,52.5],[10.8,52.85],[11.5,53.0],[11.6,53.1],[12.0,53.2],[12.3,53.3],[12.9,53.2],[13.2,53.25],[13.5,53.4],[13.8,53.5],[13.5,53.65],[13.2,53.8],[12.9,53.95],[12.6,54.1],[12.4,54.25],[12.5,54.47],[12.9,54.42],[13.1,54.3],[13.45,54.1],[13.75,54.15],[13.85,54.03],[14.25,53.91],[14.6,54.0],[15.3,54.15],[16.0,54.25],[16.5,54.5],[17.0,54.65],[17.9,54.83],[18.35,54.8],[18.5,54.6],[18.6,54.4],[18.95,54.35],[19.25,54.28],[19.4,54.25],[19.65,54.42],[20.0,54.6],[20.3,54.68],[19.9,54.7],[19.95,54.95],[20.5,54.96],[20.95,54.9],[21.25,54.95],[21.2,55.25],[21.3,55.4],[21.15,55.7],[21.07,55.9]],[[11.6,51.75],[11.65,51.95],[11.9,51.9],[12.2,52.05],[12.6,51.95],[12.7,51.8],[12.3,51.75],[12.0,51.7],[11.6,51.75]]],[[[13.15,54.3],[13.4,54.2],[13.7,54.3],[13.65,54.55],[13.4,54.68],[13.2,54.6],[13.15,54.3]]],[[[7.6,52.45],[8.3,52.42],[8.7,52.5],[9.1,52.5],[9.1,52.25],[8.95,52.2],[8.6,52.15],[8.7,51.95],[8.95,51.85],[9.3,51.87],[9.45,51.7],[9.4,51.6],[9.2,51.45],[8.95,51.4],[8.6,51.3],[8.7,51.15],[8.5,51.05],[8.35,50.9],[8.15,50.75],[7.95,50.85],[7.7,50.83],[7.4,50.72],[7.3,50.6],[7.45,50.5],[7.6,50.38],[7.7,50.3],[7.6,50.2],[7.75,50.05],[7.9,49.97],[7.85,49.78],[7.6,49.76],[7.3,49.8],[7.0,49.65],[7.05,49.5],[7.25,49.4],[7.1,49.15],[6.85,49.18],[6.6,49.4],[6.37,49.47],[6.5,49.75],[6.3,49.85],[6.13,50.1],[6.0,50.17],[5.95,50.35],[6.2,50.5],[6.05,50.7],[6.0,50.9],[5.95,51.03],[6.2,51.2],[6.1,51.5],[5.95,51.8],[6.4,51.85],[6.8,51.95],[6.7,52.1],[7.05,52.25],[7.3,52.3],[7.6,52.45]]],[[[10.9,50.92],[11.15,50.92],[11.15,51.07],[10.9,51.07],[10.9,50.92]]],[[[10.55,50.5],[10.85,50.48],[10.85,50.65],[10.6,50.67],[10.55,50.5]]],[[[8.3,50.5],[8.6,50.45],[8.6,50.65],[8.4,50.67],[8.3,50.5]]]]}\n```",
+  "content_types": [
+    "thinking",
+    "text"
+  ],
+  "stop_reason": "end_turn",
+  "stop_details": null,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 353,
+    "output_tokens": 4476,
+    "output_tokens_details": {
+      "thinking_tokens": 2317
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_model": "claude-opus-5-6",
+  "message_id": "msg_011CiFU4E6rpaDFUpKnyn8nf",
+  "started_at": "2026-12-21T20:01:55.245+00:00",
+  "first_token_ms": 501,
+  "first_text_ms": 19828,
+  "duration_ms": 33348,
+  "attempts": 1,
+  "price_usd_per_mtok": [
+    4.0,
+    20.0
+  ],
+  "price_known": true,
+  "price_table_date": "2026-12-21",
+  "cost_usd": 0.090932,
+  "sdk_version": "2.7.0",
+  "requested_at": "2026-12-21T20:02:28+00:00"
+}
